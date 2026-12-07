@@ -40,6 +40,12 @@ export async function POST(request) {
         return NextResponse.json({ success: true, msg: "Email Subscribed" });
     } catch (error) {
         console.error("Failed to subscribe email:", error);
+        if (error.message === "MONGODB_URI is not configured") {
+            return NextResponse.json(
+                { success: false, msg: "Subscription service is not configured" },
+                { status: 503 }
+            );
+        }
         return NextResponse.json(
             { success: false, msg: "Unable to subscribe right now" },
             { status: 500 }
