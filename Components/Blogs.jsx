@@ -1,26 +1,52 @@
-import React from 'react';
-import Image from 'next/image';
+import React from "react";
+import Image from "next/image";
 import { FaArrowRight } from "react-icons/fa6";
-import Link from 'next/link';
+import Link from "next/link";
 
 const Blogs = ({ image, description, category, title, id }) => {
-    return (
-        <>
-            <div className='max-w-[330px] sm:max-w-[300px] border-2 rounded-xl hover:shadow-[-7px_7px_0px_0px_#000000] duration-300 delay-150 overflow-hidden'>
-                <Link href={`/blogs/${id}`}>
-                    <Image src={image} alt='blog-1' width={400} height={400} className='border-b-2' />
-                </Link>
-                <p className='ml-5 mt-5 px-1 inline-block bg-black text-white text-sm'>{category}</p>
-                <div className='p-5'>
-                    <h5 className='mb-2 text-lg font-medium tracking-tight text-gray-900'>{title}</h5>
-                    <p className='mb-3 text-sm tracking-tight text-gray-700 h-30 overflow-hidden'>{description}</p>
-                    <Link href={`/blogs/${id}`} className='flex justify-center items-center gap-3 p-2 hover:text-blue-700 duration-300 cursor-pointer font-semibold'>
-                        <span>Read More</span><FaArrowRight />
-                    </Link>
-                </div>
-            </div>
-        </>
-    )
-}
+  return (
+    <article className="group min-w-0">
+      <Link
+        href={`/blogs/${id}`}
+        className="block overflow-hidden rounded-2xl bg-gray-100"
+        aria-label={`Read ${title}`}
+      >
+        <Image
+          src={image}
+          alt={title}
+          width={640}
+          height={400}
+          className="aspect-[16/10] h-auto w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+        />
+      </Link>
 
-export default Blogs
+      <div className="pt-5">
+        {category && (
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-gray-500">
+            {category}
+          </p>
+        )}
+        <Link href={`/blogs/${id}`}>
+          <h2 className="text-xl font-semibold leading-snug text-gray-950 transition-colors group-hover:text-gray-600">
+            {title}
+          </h2>
+        </Link>
+        <p className="mt-3 line-clamp-3 text-sm leading-6 text-gray-600">
+          {description}
+        </p>
+        <Link
+          href={`/blogs/${id}`}
+          className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-gray-900 transition-colors hover:text-gray-600"
+        >
+          <span>Read more</span>
+          <FaArrowRight
+            size={12}
+            className="transition-transform group-hover:translate-x-1"
+          />
+        </Link>
+      </div>
+    </article>
+  );
+};
+
+export default Blogs;
