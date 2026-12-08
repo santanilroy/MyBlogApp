@@ -29,7 +29,11 @@ const AddBlogPage = () => {
 
   const handleSubmit = async (event) => {
     event.preventDefault();
-    if (!image || isSubmitting) return;
+    if (isSubmitting) return;
+    if (!image) {
+      toast.error("Please choose an image");
+      return;
+    }
 
     setIsSubmitting(true);
     const formData = new FormData();
